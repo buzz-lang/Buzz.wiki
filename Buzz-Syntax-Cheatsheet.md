@@ -113,23 +113,94 @@ log(t2.x)    # prints 5
 log(size(a))
 </code></pre></td>
   </tr>
-
   <tr>
-    <th></th>
+    <th>Functions</th>
     <td><pre><code>
+# defining a function
+function my_fun(p) {
+   log("Called my_fun(", p, ")")
+}
+
+# returning a value
+function my_add(a, b) {
+   return a + b
+}
+
+# creating a lambda
+f = function(a, b) {
+   return a + b
+}
 </code></pre></td>
   </tr>
-
   <tr>
     <th></th>
     <td><pre><code>
-</code></pre></td>
+# all the math functions are part of the 'math' table
+
+# setting a 2D vector from length and angle
+function vec2_new_polar(length, angle) {
+   local vec2 = {
+      x = length * math.cos(angle)
+      y = length * math.sin(angle)
+   }
+   return vec2
+}
+v = vec2_new_polar(2, math.pi/3)
+
+-- Summing two 2D vectors (v1 = v1 + v2)
+function vec2_sum(v1, v2) {
+   v1.x = v1.x + v2.x
+   v1.y = v1.y + v2.y
+}
+v1 = { x=1, y=2 }
+v2 = { x=3, y=1 }
+vec2_sum(v1, v2)
+
+-- Getting the angle of a 2D vector
+function vec2_angle(v) {
+   return math.atan2(v.y, v.x)
+}</code></pre></td>
   </tr>
-
   <tr>
-    <th></th>
+    <th>Swarm management</th>
     <td><pre><code>
-</code></pre></td>
+# creation of a swarm with identifier 1
+s = swarm.create(1)
+
+# Join the swarm if the robot identifier (id) is even
+# - 'id' is an internal symbol that refers to the
+#   numeric id of the robot executing the script
+# - % is the modulo operator
+s.select(id % 2 == 0)
+
+# Join the swarm unconditionally
+s.join()
+
+# Leave the swarm if the robot id is greater than 5
+s.unselect(id > 5)
+
+# Leave the swarm unconditionally
+s.leave()
+
+# Check whether a robot belongs to s
+if(s.in()) { ... }
+
+# Assigning a task to a swarm
+s.exec(function() { ... })
+
+# a, b are swarms defined earlier in the script
+# Create new swarm with robots belonging to both a and b
+# The first argument is a unique swarm identifier
+i = swarm.intersection(100, a, b)
+
+# Create new swarm with robots belonging to a or b
+u = swarm.union(101, a, b)
+
+# Create new swarm with robots belonging to a and not to b
+d = swarm.difference(102, a, b)
+
+# Create a new swarm n as the negation of swarm s
+n = s.others(103)</code></pre></td>
   </tr>
 
   <tr>
