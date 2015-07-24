@@ -204,15 +204,70 @@ n = s.others(103)</code></pre></td>
   </tr>
 
   <tr>
-    <th></th>
+    <th>Neighbor management</th>
     <td><pre><code>
-</code></pre></td>
+# Iteration (rid is the neighbor's id)
+neighbors.foreach(
+  function(rid, data) {
+    log("robot ", rid, ": ",
+        "distance  = ", data.distance, ", "
+        "azimuth   = ", data.azimuth, ", "
+        "elevation = ", data.elevation) })
+
+# Transformation
+cart = neighbors.map(
+  function(rid, data) {
+    var c = {}
+    c.x = data.distance * math.cos(data.elevation) *
+          math.cos(data.azimuth)
+    c.y = data.distance * math.cos(data.elevation) *
+          math.sin(data.azimuth)
+    c.z = data.distance * math.sin(data.elevation)
+    return c })
+
+# Reduction (accum is a table)
+# with values x, y, and z, initialized to 0
+result = cart.reduce(function(rid, data, accum) {
+    accum.x = accum.x + data.x
+    accum.y = accum.y + data.y
+    accum.z = accum.z + data.z
+    return accum
+  }, {x=0, y=0, z=0})
+
+# Filtering
+onemeter = neighbors.filter(function(rid, data) {
+    # We assume the distance is expressed in centimeters
+    return data.distance < 100 })
+
+# Listening to a (key,value) pair
+neighbors.listen("key",
+   function(vid, value, rid) {
+      log("Got (", vid, ",", value, ") from robot #", rid)
+   }
+)
+
+# Stopping listening to a key
+neighbors.ignore("key")
+
+# Broadcasting a (key,value) pair
+neighbors.broadcast("key", value)</code></pre></td>
   </tr>
 
   <tr>
-    <th></th>
+    <th>Virtual stigmergy</th>
     <td><pre><code>
-</code></pre></td>
+# Create a new virtual stigmergy
+# A unique id (1 here) must be passed
+v = stigmergy.create(1)
+
+# Write a (key,value) entry into the structure
+v.put("a", 6)
+
+# Read a value from the structure
+x = v.get("a")
+
+# Get the number of keys in the structure
+log("The vstig has ", v.size(), " elements")</code></pre></td>
   </tr>
 
   <tr>
