@@ -24,7 +24,6 @@ The recognized tokens are:
 | `*`, `/`                      | `TOKMULDIV`     |
 | `%`                           | `TOKMOD`        |
 | `^`                           | `TOKPOW`        |
-| `#`                           | `TOKSIZE`       |
 | `{`                           | `TOKBLOCKOPEN`  |
 | `}`                           | `TOKBLOCKCLOSE` |
 | `(`                           | `TOKPAROPEN`    |
@@ -64,7 +63,7 @@ The recognized tokens are:
     modulo             ::= power | modulo TOKMOD power
     power              ::= operand powerrest
     powerrest          ::= <nil> | TOKPOW power
-    operand            ::= TOKNIL | TOKBLOCKOPEN assignmentlist TOKBLOCKCLOSE | TOKCONST | TOKSTRING | TOKPAROPEN expression TOKPARCLOSE | TOKADDSUB power | idref | lambda | TOKSIZE idref
+    operand            ::= TOKNIL | TOKBLOCKOPEN assignmentlist TOKBLOCKCLOSE | TOKCONST | TOKSTRING | TOKPAROPEN expression TOKPARCLOSE | TOKADDSUB power | idref | lambda
 
     command            ::= idref | idref assignment | TOKRETURN expression
     assignment         ::= TOKASSIGN expression
