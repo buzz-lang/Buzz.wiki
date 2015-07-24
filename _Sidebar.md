@@ -1,1 +1,1 @@
-The ARGoS multi-robot simulator
+[ARGoS multi-robot simulator](http://www.argos-sim.info/)
