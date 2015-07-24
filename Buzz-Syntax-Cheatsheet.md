@@ -269,12 +269,5 @@ x = v.get("a")
 # Get the number of keys in the structure
 log("The vstig has ", v.size(), " elements")</code></pre></td>
   </tr>
-
-  <tr>
-    <th></th>
-    <td><pre><code>
-</code></pre></td>
-  </tr>
-
  </tbody>
 </table>
