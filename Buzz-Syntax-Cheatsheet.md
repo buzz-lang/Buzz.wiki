@@ -68,5 +68,87 @@ while (x < 5) {
    log(x)
 }</code></pre></td>
   </tr>
+  <tr>
+    <th>Tables</th>
+    <td><pre><code>
+# creating an empty table
+t = {}
+
+# creating a table with some initial value
+t = { x=3 }
+
+# using the contents of a table: two equivalent ways
+log("t.x = ", t.x)       # dot syntax
+log("t['x'] = ", t["x"]) # string syntax
+
+# printing the contents of a table: a custom function
+function table_print(t) {
+  foreach(t, function(key, value) {
+      log(key, " -> ", value)
+    })
+}
+
+# tables are always passed by reference!
+t1 = { x=3 }
+t2 = t1      # now t2 points to the contents of t1 -> no deep copy
+t2.x = 5
+log(t1.x)    # prints 5, not 3!
+
+# copying tables the right way
+function table_copy(t) {
+  var t2 = {}
+  foreach(t, function(key, value) {
+      t2[key] = value
+    })
+  return t2
+}
+
+t1 = { x=3 }
+t2 = table.copy(t1)
+t2.x = 5
+log(t1.x)    # prints 3
+log(t2.x)    # prints 5
+
+# prints the number of elements in a
+log(size(a))
+</code></pre></td>
+  </tr>
+
+  <tr>
+    <th></th>
+    <td><pre><code>
+</code></pre></td>
+  </tr>
+
+  <tr>
+    <th></th>
+    <td><pre><code>
+</code></pre></td>
+  </tr>
+
+  <tr>
+    <th></th>
+    <td><pre><code>
+</code></pre></td>
+  </tr>
+
+  <tr>
+    <th></th>
+    <td><pre><code>
+</code></pre></td>
+  </tr>
+
+  <tr>
+    <th></th>
+    <td><pre><code>
+</code></pre></td>
+  </tr>
+
+  <tr>
+    <th></th>
+    <td><pre><code>
+</code></pre></td>
+  </tr>
+
  </tbody>
 </table>
