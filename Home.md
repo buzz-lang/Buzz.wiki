@@ -8,6 +8,6 @@
 
 #### TODO
 
-* Quickstart instructions for Buzz + ARGoS experimentation
-* Example gallery
-* Instructions about integration with C/C++
+- [ ] Quickstart instructions for Buzz + ARGoS experimentation
+- [ ] Example gallery
+- [ ] Instructions about integration with C/C++
