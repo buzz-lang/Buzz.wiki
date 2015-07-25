@@ -21,7 +21,7 @@ x = "ciao" # string
 
 # local variables
 function f() {
-   var x
+   var x = 42
    # do stuff with x
 }
 
