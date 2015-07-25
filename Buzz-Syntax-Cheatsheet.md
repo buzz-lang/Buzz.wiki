@@ -19,6 +19,12 @@
 x = 2.55   # number
 x = "ciao" # string
 
+# local variables
+function f() {
+   var x
+   # do stuff with x
+}
+
 # printing on the ARGoS logger
 log("INFO: x = " , x)</code></pre></td>
   </tr>
