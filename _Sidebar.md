@@ -1,1 +1,0 @@
-[ARGoS multi-robot simulator](http://www.argos-sim.info/)
